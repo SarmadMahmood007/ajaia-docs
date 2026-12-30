@@ -75,11 +75,39 @@ describe("import", () => {
     ]);
   });
 
+  it("keeps the text of relative and in-page links, without the link", async () => {
+    const { content } = await importFile(file("a.md", "[contents](#top) [other](./b.md) [site](https://example.com)"));
+    const links = JSON.stringify(content).match(/"href":"[^"]*"/g);
+    expect(links).toEqual(['"href":"https://example.com"']);
+    expect(outline(content).join()).toContain("contents");
+  });
+
+  it("keeps the text of tables, task lists, images and deep headings", async () => {
+    const source = "#### Deep\n\n| a | b |\n|---|---|\n| c1 | d1 |\n\n- [x] done\n\n![logo](x.png)\n";
+    const result = JSON.stringify((await importFile(file("a.md", source))).content);
+    for (const word of ["Deep", "c1", "d1", "done", "logo"]) expect(result).toContain(word);
+  });
+
+  it.each(["\n \n", "---", "<!-- note -->", "[a]: https://example.com"])("accepts .md with little content %#", async (source) => {
+    expect((await importFile(file("a.md", source))).content.type).toBe("doc");
+  });
+
+  it("reads Windows UTF-16 text and removes a byte order mark", async () => {
+    const utf16 = Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from("héllo", "utf16le")]);
+    expect(outline((await importFile(file("a.txt", new Uint8Array(utf16)))).content)).toEqual(["paragraph:héllo"]);
+    expect(outline((await importFile(file("a.txt", "\ufeffhi"))).content)).toEqual(["paragraph:hi"]);
+  });
+
+  it("does not cut an emoji in half when shortening a long file name", async () => {
+    const { title } = await importFile(file(`${"a".repeat(199)}😀.txt`, "x"));
+    expect(title.isWellFormed()).toBe(true);
+  });
+
   it.each([
     ["photo.png", "x", 415],
     ["empty.txt", "", 400],
     ["broken.docx", "not a zip", 400],
-    ["binary.txt", new Uint8Array([0xff, 0xfe, 0x00]), 400],
+    ["binary.txt", new Uint8Array([0x89, 0x50, 0x00, 0xff]), 400],
     ["big.txt", new Uint8Array(4 * 1024 * 1024 + 1), 413],
   ])("rejects %s with a clear error", async (name, data, status) => {
     await expect(importFile(file(name, data))).rejects.toMatchObject({ status });

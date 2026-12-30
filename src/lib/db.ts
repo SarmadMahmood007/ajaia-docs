@@ -65,8 +65,9 @@ async function connect(): Promise<Database> {
   if (process.env.VERCEL) throw new Error("DATABASE_URL must be set for hosted deployments");
 
   const { mkdir } = await import("node:fs/promises");
-  await mkdir(".data", { recursive: true });
-  const db = await createEmbedded(".data/postgres");
+  const dir = process.env.LOCAL_DB_DIR || ".data/postgres";
+  await mkdir(dir, { recursive: true });
+  const db = await createEmbedded(dir);
   await setupDatabase(db);
   return db;
 }
