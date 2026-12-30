@@ -1,0 +1,33 @@
+# Submission
+
+| Item | Where |
+| --- | --- |
+| Live app | _added after deployment_ |
+| Source code | This folder, and https://github.com/SarmadMahmood007/ajaia-docs |
+| Setup instructions | [README.md](README.md) |
+| Architecture note | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| AI workflow note | [AI_WORKFLOW.md](AI_WORKFLOW.md) |
+| Walkthrough video | [video-url.txt](video-url.txt) |
+| Screenshots | [docs/screenshots](docs/screenshots) |
+
+## Test accounts
+
+`alice@example.com`, `bob@example.com` and `carol@example.com`, all with the password `demo1234`. The sign-in page has a button for each.
+
+## Suggested review path
+
+1. Sign in as Alice and open "Product launch plan".
+2. Create a document, format some text and refresh the page.
+3. Import a `.docx`, `.md` or `.txt` file.
+4. Share a document with Bob as an editor and Carol as a viewer.
+5. Sign in as each of them in a private window to compare access.
+6. Turn on the public link and open it while signed out.
+7. Open History and restore an earlier version.
+
+## Status
+
+**Working:** document editing, import, sharing with roles, public links, version history, and Markdown and PDF export.
+
+**Partial:** collaboration is not real time. Conflicting saves are detected and refused, but not merged. Imported files lose images and table layout.
+
+**Next 2–4 hours:** see the end of [ARCHITECTURE.md](ARCHITECTURE.md).
