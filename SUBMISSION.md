@@ -2,7 +2,7 @@
 
 | Item | Where |
 | --- | --- |
-| Live app | _added after deployment_ |
+| Live app | https://ajaia-docs-umber-eight.vercel.app |
 | Source code | This folder, and https://github.com/SarmadMahmood007/ajaia-docs |
 | Setup instructions | [README.md](README.md) |
 | Architecture note | [ARCHITECTURE.md](ARCHITECTURE.md) |

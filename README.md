@@ -2,7 +2,7 @@
 
 A lightweight collaborative document editor: write rich text, import files, and share documents with viewer or editor access.
 
-**Live app:** _added after deployment_
+**Live app:** https://ajaia-docs-umber-eight.vercel.app
 
 ![Editor](docs/screenshots/03-editor.png)
 
