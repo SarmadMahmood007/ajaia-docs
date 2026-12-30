@@ -19,9 +19,12 @@ I chose the stack, hosting and scope from the options presented: sign-up as well
 - **Markdown import:** the first version added a blank line to code blocks on every import. A test that exports and re-imports a document caught it, and the import was fixed.
 - **Test setup:** the first version started a new database for every test and took two minutes. It now shares one database and resets the data, which takes about nine seconds.
 
+- **Edge cases:** after the main flows worked, tests written to break the app found five failures. The most serious was that a file with a table of contents or relative links could not be imported at all. All five are fixed and covered by tests.
+- **Undo after a refresh:** reviewing the code showed that Undo could remove a collaborator's changes that had just been loaded. Loaded changes are now kept out of the undo history.
+
 ## How the result was verified
 
-- **Automated tests:** 30 tests on a real Postgres engine cover permissions, conflicts, history, accounts and files.
-- **Browser checks:** a temporary script (not in this repository) ran 20 checks on the production build in Chrome, signed in as Alice, Bob, Carol, a new user and a signed-out visitor. It included attempts that should fail, such as a viewer saving through the API.
+- **Unit and API tests:** 68 tests on a real Postgres engine cover permissions, conflicts, history, accounts, invalid input and files.
+- **Browser tests:** 22 tests run the production build in Chrome with several users at once. They include things that should fail, such as editing after access is removed, and check every screen at five widths.
 - **Visual review:** screenshots were checked at desktop and phone sizes.
-- **Every push:** GitHub Actions runs the type check, tests and build.
+- **Every push:** GitHub Actions runs the type check, all tests and the build.
