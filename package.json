@@ -17,6 +17,8 @@
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
+    "@neon/config": "^1.20.2",
+    "@neon/env": "^2.2.3",
     "@tiptap/core": "^3.35.3",
     "@tiptap/html": "^3.35.3",
     "@tiptap/pm": "^3.35.3",
