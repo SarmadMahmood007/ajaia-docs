@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [typecheck, test, build]
+        task: [typecheck, test, e2e]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,4 +19,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run ${{ matrix.task }}
+      - if: matrix.task != 'e2e'
+        run: npm run ${{ matrix.task }}
+      - if: matrix.task == 'e2e'
+        run: npm run build && npm run test:e2e
