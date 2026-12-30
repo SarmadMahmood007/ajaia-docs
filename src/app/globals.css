@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f4f5f2;
+  --color-ink: #1d2521;
+  --color-muted: #5c6761;
+  --color-line: #dde1da;
+  --color-brand: #1f6b4f;
+  --color-brand-dark: #17523c;
+  --color-brand-soft: #e3efe8;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-white px-3 py-2 text-sm font-medium hover:bg-canvas disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-brand bg-brand text-white hover:bg-brand-dark;
+  }
+  .field {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand-dark;
+  }
+  .alert {
+    @apply rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800;
+  }
+}
+
+/* Document content. Tailwind resets these elements, so their styles are restored here. */
+.tiptap {
+  outline: none;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.tiptap > * + * { margin-top: 0.75em; }
+.tiptap h1 { font-size: 1.9em; font-weight: 700; line-height: 1.25; }
+.tiptap h2 { font-size: 1.45em; font-weight: 650; line-height: 1.3; margin-top: 1.2em; }
+.tiptap h3 { font-size: 1.2em; font-weight: 650; margin-top: 1.1em; }
+.tiptap ul { list-style: disc; padding-left: 1.6em; }
+.tiptap ol { list-style: decimal; padding-left: 1.6em; }
+.tiptap a { color: var(--color-brand); text-decoration: underline; }
+.tiptap blockquote { border-left: 3px solid var(--color-line); padding-left: 1em; color: var(--color-muted); }
+.tiptap hr { border-color: var(--color-line); margin: 1.5em 0; }
+.tiptap code { background: var(--color-canvas); border-radius: 4px; padding: 0.1em 0.3em; font-size: 0.9em; }
+.tiptap pre { background: var(--color-canvas); border-radius: 6px; padding: 0.9em 1em; white-space: pre-wrap; }
+.tiptap pre code { background: none; padding: 0; }
+
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+  .paper { border: 0 !important; box-shadow: none !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+}
