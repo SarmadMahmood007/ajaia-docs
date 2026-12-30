@@ -27,14 +27,15 @@ export function AuthForm() {
   }
 
   return (
-    <main className="mx-auto max-w-sm px-6 py-16">
-      <div className="mb-8 flex items-center gap-2 text-xl font-semibold">
+    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-5 py-10">
+      <div className="mb-8 flex items-center gap-2 font-semibold">
         <FileText className="text-brand" /> Ajaia Docs
       </div>
 
-      <h1 className="text-lg font-semibold">{signingUp ? "Create an account" : "Sign in"}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">{signingUp ? "Create an account" : "Sign in"}</h1>
+      <p className="mt-1 text-sm text-muted">Write, import and share documents with your team.</p>
       <form
-        className="mt-4 space-y-3"
+        className="mt-6 space-y-4"
         onSubmit={(event) => {
           event.preventDefault();
           void submit(`/auth/${mode}`, Object.fromEntries(new FormData(event.currentTarget)));
@@ -68,7 +69,8 @@ export function AuthForm() {
         </button>
       </form>
       <button
-        className="mt-3 text-sm text-brand underline"
+        type="button"
+        className="mt-2 min-h-10 self-start text-sm font-medium text-brand hover:underline"
         onClick={() => {
           setMode(signingUp ? "login" : "signup");
           setError("");
@@ -77,7 +79,7 @@ export function AuthForm() {
         {signingUp ? "I already have an account" : "Create a new account"}
       </button>
 
-      <section className="mt-8 border-t border-line pt-6">
+      <section className="mt-6 border-t border-line pt-6">
         <h2 className="text-sm font-semibold">Try a demo account</h2>
         <p className="mt-1 text-xs text-muted">Sign in as different people to see how sharing works.</p>
         <div className="mt-3 space-y-2">
@@ -88,7 +90,7 @@ export function AuthForm() {
               disabled={busy}
               onClick={() => void submit("/auth/login", { email: user.email, password: DEMO_PASSWORD })}
             >
-              {user.name} <span className="text-xs font-normal text-muted">{user.email}</span>
+              {user.name} <span className="truncate text-xs font-normal text-muted">{user.email}</span>
             </button>
           ))}
         </div>

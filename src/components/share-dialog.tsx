@@ -41,7 +41,7 @@ export function ShareDialog({ documentId, onClose }: { documentId: string; onClo
   return (
     <Dialog title="Share document" onClose={onClose}>
       <form
-        className="flex flex-wrap gap-2"
+        className="flex flex-wrap gap-2 sm:flex-nowrap"
         onSubmit={async (event) => {
           event.preventDefault();
           const form = event.currentTarget;
@@ -49,8 +49,8 @@ export function ShareDialog({ documentId, onClose }: { documentId: string; onClo
           if (await change(() => api(`${base}/shares`, "PUT", body))) form.reset();
         }}
       >
-        <input name="email" type="email" required placeholder="Email address" aria-label="Email address" className="field min-w-48 flex-1 !w-auto" />
-        <select name="role" aria-label="Access" className="field !w-auto">
+        <input name="email" type="email" required placeholder="Email address" aria-label="Email address" className="field sm:flex-1" />
+        <select name="role" aria-label="Access" className="field !w-auto flex-1 sm:flex-none">
           <option value="viewer">Can view</option>
           <option value="editor">Can edit</option>
         </select>
@@ -69,8 +69,8 @@ export function ShareDialog({ documentId, onClose }: { documentId: string; onClo
       ) : (
         <ul className="mt-2 divide-y divide-line">
           {sharing.shares.map((share) => (
-            <li key={share.userId} className="flex items-center gap-2 py-2">
-              <div className="min-w-0 flex-1">
+            <li key={share.userId} className="flex flex-wrap items-center gap-2 py-3">
+              <div className="w-full min-w-0 sm:w-auto sm:flex-1">
                 <p className="truncate text-sm font-medium">{share.name}</p>
                 <p className="truncate text-xs text-muted">{share.email}</p>
               </div>
@@ -81,7 +81,7 @@ export function ShareDialog({ documentId, onClose }: { documentId: string; onClo
                 onChange={(event) =>
                   void change(() => api(`${base}/shares`, "PUT", { email: share.email, role: event.target.value }))
                 }
-                className="field !w-auto"
+                className="field !w-auto flex-1 sm:flex-none"
               >
                 <option value="viewer">Can view</option>
                 <option value="editor">Can edit</option>
@@ -104,7 +104,7 @@ export function ShareDialog({ documentId, onClose }: { documentId: string; onClo
           <label className="flex items-start gap-3 text-sm">
             <input
               type="checkbox"
-              className="mt-1 accent-brand"
+              className="mt-0.5 size-5 shrink-0 accent-brand"
               checked={Boolean(sharing.publicToken)}
               disabled={busy}
               onChange={(event) => {

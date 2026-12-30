@@ -17,12 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PublicDocumentPage({ params }: Props) {
   const { title, content, ownerName } = await load((await params).token);
   return (
-    <main className="px-4 py-8">
-      <header className="mx-auto max-w-3xl pb-4">
-        <h1 className="text-lg font-semibold">{title}</h1>
-        <p className="text-sm text-muted">Shared by {ownerName} · View only</p>
+    <main className="min-h-screen bg-white pb-12 sm:bg-canvas">
+      <header className="mx-auto max-w-3xl px-5 pt-6 pb-4 sm:px-0 sm:pt-10">
+        <h1 className="text-lg font-semibold [overflow-wrap:anywhere]">{title}</h1>
+        <p className="mt-0.5 text-sm text-muted">Shared by {ownerName} · View only</p>
       </header>
-      <article className="paper mx-auto max-w-3xl rounded-lg border border-line bg-white px-6 py-10 shadow-sm sm:px-14">
+      <article className="paper">
         <ReadOnlyContent content={content} />
       </article>
     </main>

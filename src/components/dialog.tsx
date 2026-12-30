@@ -31,12 +31,12 @@ export function Dialog({
         onClose();
       }}
       onClick={(event) => event.target === ref.current && onClose()}
-      className={`no-print m-auto w-[calc(100%-2rem)] rounded-xl border border-line bg-white text-ink shadow-xl backdrop:bg-black/40 ${wide ? "max-w-4xl" : "max-w-lg"}`}
+      className={`no-print m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto rounded-2xl bg-white text-ink shadow-xl backdrop:bg-black/30 ${wide ? "max-w-4xl" : "max-w-lg"}`}
     >
-      <div className="p-5">
-        <div className="mb-4 flex items-center justify-between">
+      <div className="p-5 sm:p-6">
+        <div className="mb-3 flex items-center justify-between gap-4">
           <h2 className="text-lg font-semibold">{title}</h2>
-          <button className="rounded p-1 hover:bg-canvas" onClick={onClose} aria-label="Close">
+          <button className="icon-btn -mr-2" onClick={onClose} aria-label="Close">
             <X size={18} />
           </button>
         </div>

@@ -38,12 +38,12 @@ export function Toolbar({ editor }: { editor: Editor }) {
       disabled={disabled}
       onMouseDown={(event) => event.preventDefault()} // Keep the text selection.
       onClick={onClick}
-      className={`rounded p-2 disabled:opacity-30 ${active ? "bg-brand-soft text-brand-dark" : "hover:bg-canvas"}`}
+      className={`icon-btn sm:!size-9 ${active ? "!bg-brand-soft !text-brand-dark" : ""}`}
     >
       <Icon size={17} />
     </button>
   );
-  const divider = <span className="mx-1 h-5 w-px bg-line" aria-hidden />;
+  const divider = <span className="mx-1 h-5 w-px shrink-0 bg-line" aria-hidden />;
 
   function applyLink() {
     const value = linkUrl?.trim();
@@ -62,7 +62,9 @@ export function Toolbar({ editor }: { editor: Editor }) {
   }
 
   return (
-    <div role="toolbar" aria-label="Formatting" className="flex flex-wrap items-center gap-0.5">
+    <>
+      {/* One row that scrolls sideways on narrow screens, so the page keeps its space. */}
+      <div role="toolbar" aria-label="Formatting" className="flex items-center gap-0.5 overflow-x-auto p-1 [scrollbar-width:none]">
       {button("Undo", Undo2, () => run().undo().run(), undefined, !state.canUndo)}
       {button("Redo", Redo2, () => run().redo().run(), undefined, !state.canRedo)}
       {divider}
@@ -74,7 +76,7 @@ export function Toolbar({ editor }: { editor: Editor }) {
           if (level === 0) run().setParagraph().run();
           else run().setHeading({ level: level as 1 | 2 | 3 }).run();
         }}
-        className="rounded border border-line bg-white px-2 py-1.5 text-sm"
+        className="field !w-auto shrink-0 sm:!min-h-9"
       >
         <option value="0">Normal text</option>
         <option value="1">Heading 1</option>
@@ -95,9 +97,10 @@ export function Toolbar({ editor }: { editor: Editor }) {
       {button("Bulleted list", List, () => run().toggleBulletList().run(), state.bulletList)}
       {button("Numbered list", ListOrdered, () => run().toggleOrderedList().run(), state.orderedList)}
       {button("Quote", Quote, () => run().toggleBlockquote().run(), state.blockquote)}
+      </div>
       {linkUrl !== null && (
         <form
-          className="flex w-full items-center gap-2 pt-2"
+          className="flex flex-wrap items-center gap-2 p-1"
           onSubmit={(event) => {
             event.preventDefault();
             applyLink();
@@ -106,16 +109,16 @@ export function Toolbar({ editor }: { editor: Editor }) {
           <input
             autoFocus
             aria-label="Link address"
-            placeholder="https://example.com (leave empty to remove the link)"
+            placeholder="https://example.com"
             value={linkUrl}
             onChange={(event) => setLinkUrl(event.target.value)}
             onKeyDown={(event) => event.key === "Escape" && setLinkUrl(null)}
-            className="field max-w-md"
+            className="field min-w-0 flex-1 sm:max-w-md"
           />
-          <button className="btn">Apply</button>
+          <button className="btn">{linkUrl.trim() || !state.link ? "Apply" : "Remove link"}</button>
           {linkError && <span role="alert" className="text-sm text-red-700">Enter a web, email or phone link.</span>}
         </form>
       )}
-    </div>
+    </>
   );
 }

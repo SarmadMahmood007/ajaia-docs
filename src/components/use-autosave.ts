@@ -78,12 +78,8 @@ export function useAutosave(documentId: string, initialRevision: number) {
       if (!isIdle()) event.preventDefault();
     };
     window.addEventListener("beforeunload", warn);
-    return () => {
-      window.removeEventListener("beforeunload", warn);
-      // Leaving through an in-app link does not trigger beforeunload, so save here.
-      if (pending.current) void flush();
-    };
-  }, [flush, isIdle]);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [isIdle]);
 
   return { state, revision, queue, flush, isIdle };
 }

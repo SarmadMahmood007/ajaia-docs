@@ -53,14 +53,14 @@ export function HistoryDialog({
       {!versions ? (
         !error && <p className="text-sm text-muted">Loading…</p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-[15rem_1fr]">
-          <ul className="max-h-40 space-y-1 overflow-y-auto sm:max-h-[60vh]">
+        <div className="grid gap-4 md:grid-cols-[14rem_1fr]">
+          <ul className="max-h-36 space-y-1 overflow-y-auto md:max-h-[60vh]">
             {versions.map((version, index) => (
               <li key={version.id}>
                 <button
                   aria-pressed={version.id === selectedId}
                   onClick={() => setSelectedId(version.id)}
-                  className={`w-full rounded-md px-3 py-2 text-left text-sm ${version.id === selectedId ? "bg-brand-soft" : "hover:bg-canvas"}`}
+                  className={`w-full rounded-lg px-3 py-2 text-left text-sm -outline-offset-2 ${version.id === selectedId ? "bg-brand-soft" : "hover:bg-canvas"}`}
                 >
                   <span className="block font-medium"><LocalTime value={version.updatedAt} /></span>
                   <span className="block text-xs text-muted">
@@ -71,10 +71,10 @@ export function HistoryDialog({
             ))}
           </ul>
           <div className="min-w-0">
-            <div className="max-h-[50vh] overflow-y-auto rounded-md border border-line p-5">
+            <div className="max-h-[45vh] overflow-y-auto rounded-lg border border-line p-4 sm:p-6 md:max-h-[55vh]">
               {shown ? (
                 <>
-                  <p className="mb-4 border-b border-line pb-2 text-sm font-semibold">{shown.title}</p>
+                  <p className="mb-4 border-b border-line pb-2 text-sm font-semibold [overflow-wrap:anywhere]">{shown.title}</p>
                   <ReadOnlyContent content={shown.content} />
                 </>
               ) : (
@@ -83,7 +83,7 @@ export function HistoryDialog({
             </div>
             {!isCurrent && (
               <button
-                className="btn btn-primary mt-3"
+                className="btn btn-primary mt-3 w-full sm:w-auto"
                 disabled={!shown || restoring}
                 onClick={async () => {
                   setRestoring(true);
