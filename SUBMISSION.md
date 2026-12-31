@@ -7,7 +7,7 @@
 | Setup instructions | [README.md](README.md) |
 | Architecture note | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | AI workflow note | [AI_WORKFLOW.md](AI_WORKFLOW.md) |
-| Walkthrough video | [video-url.txt](video-url.txt) |
+| Walkthrough video | https://www.loom.com/share/8d252a218e6b4545a14b7de83841fdd9 (also in [video-url.txt](video-url.txt)) |
 | Screenshots | [docs/screenshots](docs/screenshots) |
 
 ## Test accounts
@@ -30,4 +30,11 @@
 
 **Partial:** collaboration is not real time. Conflicting saves are detected and refused, but not merged. Imported files lose images and table layout.
 
-**Next 2–4 hours:** see the end of [ARCHITECTURE.md](ARCHITECTURE.md).
+**Left out on purpose:** real-time editing, comments, file attachments, password reset, email verification and sign-in rate limiting.
+
+**Next 2–4 hours:**
+
+1. Rate-limit sign-in and sign-up.
+2. Offer "save my version as a copy" when a save conflicts.
+3. Add tables and images, including on import.
+4. Prototype real-time editing with Yjs.

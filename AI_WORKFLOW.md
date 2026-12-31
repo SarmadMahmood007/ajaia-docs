@@ -18,7 +18,6 @@ I chose the stack, hosting and scope from the options presented: sign-up as well
 
 - **Markdown import:** the first version added a blank line to code blocks on every import. A test that exports and re-imports a document caught it, and the import was fixed.
 - **Test setup:** the first version started a new database for every test and took two minutes. It now shares one database and resets the data, which takes about nine seconds.
-
 - **Edge cases:** after the main flows worked, tests written to break the app found five failures. The most serious was that a file with a table of contents or relative links could not be imported at all. All five are fixed and covered by tests.
 - **Undo after a refresh:** reviewing the code showed that Undo could remove a collaborator's changes that had just been loaded. Loaded changes are now kept out of the undo history.
 
